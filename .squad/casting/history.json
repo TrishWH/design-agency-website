@@ -1,0 +1,23 @@
+{
+  "universe_usage_history": [
+    {
+      "universe": "Firefly",
+      "used_at": "2026-03-04T00:00:00Z",
+      "project": "design-agency"
+    }
+  ],
+  "assignment_cast_snapshots": {
+    "design-agency-2026-03-04": {
+      "assignment_id": "design-agency-2026-03-04",
+      "universe": "Firefly",
+      "timestamp": "2026-03-04T00:00:00Z",
+      "agents": [
+        { "name": "Mal", "role": "Lead", "character": "Malcolm Reynolds" },
+        { "name": "Kaylee", "role": "Frontend Dev", "character": "Kaylee Frye" },
+        { "name": "Inara", "role": "Designer", "character": "Inara Serra" },
+        { "name": "Wash", "role": "Backend Dev", "character": "Hoban Washburne" },
+        { "name": "Zoe", "role": "Tester", "character": "Zoe Washburne" }
+      ]
+    }
+  }
+}

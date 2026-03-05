@@ -1,0 +1,25 @@
+# Project Context
+
+- **Owner:** Trish Winter-Hunt
+- **Project:** Design agency website
+- **Stack:** TBD
+- **Created:** 2026-03-04
+
+## Learnings
+
+<!-- Append new learnings below. Each entry is something lasting about the project. -->
+
+### 2026-03-04 — Project Structure Established
+- **Stack:** Astro 5 + Tailwind CSS v4 + TypeScript (strict mode)
+- **Config files:** `astro.config.mjs`, `tsconfig.json` (has `@/*` path alias to `src/`)
+- **Styling:** Tailwind v4 via `@tailwindcss/vite` plugin. Custom brand tokens in `src/styles/global.css` using `@theme` directive. Primary brand color: `#4c6ef5`.
+- **Global CSS import:** Lives in `src/styles/global.css`, imported via `<style is:global>` in `src/layouts/BaseLayout.astro`.
+- **Page structure:** Single landing page at `src/pages/index.astro` with modular components in `src/components/`.
+- **Components created:** Header, Hero, Services, PortfolioGrid, About, Contact, Footer — all in `src/components/`.
+- **Content dir:** `src/content/` exists but is empty — reserved for future portfolio content (markdown/MDX).
+- **Build output:** Static HTML to `dist/`. Added to `.gitignore`.
+- **No CMS, no SSR, no frontend framework** — deferred by design. Astro islands available if needed later.
+- **Placeholder brand name:** "Studio." — client to decide final name.
+- **Font:** Inter via Google Fonts (loaded in BaseLayout head).
+- **Squad config:** `squad.config.ts` is off-limits (team infra). The `@bradygaster/squad` type import will show a TS error in `astro check` — that's expected, not our problem.
+- **Owner preference:** Trish Winter-Hunt — design agency site. Keep it fast and polished, not bloated.
