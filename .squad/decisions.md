@@ -64,6 +64,30 @@ public/images/    — Static images
 **Files modified:** `src/styles/global.css`, `src/layouts/BaseLayout.astro`, all 7 components in `src/components/`.  
 **Files created:** `src/styles/DESIGN-SYSTEM.md` (complete token reference).
 
+### 2026-03-04: Portfolio Grid Layout Pattern
+
+**By:** Kaylee (Frontend Dev)  
+**Date:** 2026-03-04  
+**Status:** Active
+
+**What:**
+- Portfolio grid uses a **zigzag asymmetric layout** on desktop: 3-column CSS grid with items alternating wide (col-span-2) and standard (col-span-1).
+- When a category filter is active, items collapse to uniform single-column-span grid.
+- Hover overlays reveal project description and arrow CTA.
+- Category filter pills use `aria-pressed` for accessibility.
+- Gradient placeholders use inline `style` with CSS custom properties from design system tokens.
+- First client-side `<script>` in the project (filter interaction).
+
+**Why:**
+- Uniform grids feel generic for a design agency; zigzag creates editorial visual hierarchy.
+- Layout degrades gracefully: 2-col tablet, 1-col mobile.
+- Filtering switches to uniform grid to prevent gaps from hidden col-span-2 items.
+- Inline style avoids Tailwind v4 gradient naming issues.
+
+**Impact:**
+- Project data now includes `size` field (`'wide' | 'standard'`). Future projects need this assigned.
+- `src/components/PortfolioGrid.astro` rebuilt — previous markup replaced entirely.
+
 ---
 
 ## Governance
