@@ -10,3 +10,5 @@
 <!-- Append new learnings below. Each entry is something lasting about the project. -->
 
 📌 Team update (2026-03-04T00:00:00Z): Project scaffolded with Astro 5 + Tailwind CSS v4 + TypeScript (strict). Landing page sections: Hero, Services, PortfolioGrid, About, Contact, Footer. Brand tokens: brand-600 #4c6ef5, neutral-900 #212529. No CMS, no SSR, no framework islands yet. — decided by Mal
+
+📌 Design system update (2026-03-04T01:00:00Z): Inara replaced indigo brand tokens with warm coral (brand-600: #c64a26), warm stone neutrals (neutral-900: #201d19), and new sage accent scale (accent-500: #558069). Added Sora as display font (font-display) paired with Inter (font-sans). All 7 components updated with font-display on headings/logos. Token names brand-*/neutral-* unchanged — no class breakage. New accent-* scale added. Full reference: src/styles/DESIGN-SYSTEM.md. Build clean. — decided by Inara

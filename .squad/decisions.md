@@ -24,9 +24,12 @@
 - TypeScript catches errors early; Astro has first-class support.
 - CMS and deployment decisions deferred until requirements solidify.
 
-**Design tokens:**
-- `brand-600: #4c6ef5` (primary accent)
-- `neutral-900: #212529` (headings/dark surfaces)
+**Design tokens (updated 2026-03-04 by Inara):**
+- `brand-600: #c64a26` (primary accent — warm coral)
+- `neutral-900: #201d19` (headings/dark surfaces — warm stone)
+- `accent-500: #558069` (secondary — sage green) — **new**
+- `font-display: Sora` (display headings, logos, stat numbers) — **new**
+- `font-sans: Inter` (body text)
 
 **Directory structure:**
 ```
@@ -37,6 +40,31 @@ src/pages/        — Route-based pages
 src/styles/       — Global CSS (Tailwind + custom properties)
 public/images/    — Static images
 ```
+
+### 2026-03-04: Design System — Color & Typography
+
+**By:** Inara (Designer)  
+**Date:** 2026-03-04  
+**Status:** Active
+
+**What:**
+- Replaced indigo brand palette (#4c6ef5) with warm coral (#c64a26 primary on white).
+- Replaced cool blue-gray neutrals with warm stone tones (hue ~25-40°, low saturation).
+- Added sage green accent scale (accent-50 through accent-950) for secondary use.
+- Added Sora as display font for h1, h2, logo, stat numbers. Kept Inter for body.
+- Trimmed Inter weights to 400-700; Sora loads 300, 400, 600, 700, 800.
+- Token names (`brand-*`, `neutral-*`) unchanged — no class breakage. New `accent-*` scale added.
+
+**Why:**
+- Indigo is ubiquitous in SaaS; coral differentiates a creative studio.
+- Warm stone neutrals communicate craft over clinical.
+- Sora/Inter pairing creates clear display vs. body hierarchy.
+- All color pairings verified for WCAG AA compliance.
+
+**Files modified:** `src/styles/global.css`, `src/layouts/BaseLayout.astro`, all 7 components in `src/components/`.  
+**Files created:** `src/styles/DESIGN-SYSTEM.md` (complete token reference).
+
+---
 
 ## Governance
 
