@@ -157,7 +157,7 @@ public/images/    — Static images
 
 #### Resolution Order
 
-1. Mobile navigation (Critical — #1)
+1. ~~Mobile navigation (Critical — #1)~~ ✅ Resolved 2026-03-04T04:00:00Z by Kaylee
 2. Contact form: action + required + validation + error handling (#2, #3)
 3. `prefers-reduced-motion` in global.css (#4)
 4. Skip-to-content link + `<main id>` (#5)
@@ -167,6 +167,38 @@ public/images/    — Static images
 8. Remaining major issues (#8, #10–#16)
 9. Minor issues (#17–#31)
 10. Test infrastructure setup
+
+---
+
+### 2026-03-04: Mobile Navigation Pattern
+
+**By:** Kaylee (Frontend Dev)  
+**Date:** 2026-03-04  
+**Status:** Active
+
+**What:**
+- Slide-from-right mobile nav panel with animated hamburger-to-X toggle on `src/components/Header.astro`.
+- Dark backdrop (neutral-950 at 60% opacity), `max-w-sm` white panel.
+- CSS-only hamburger morphing — three `<span>` bars with `translateY` + `rotate` → X shape. No libraries.
+- Manual focus trap (Tab/Shift+Tab wrap inside panel). No external dependencies.
+- Body scroll lock via `body.mobile-menu-open { overflow: hidden }` with `:global()` scoping.
+- `role="dialog"` on overlay container; `aria-expanded`, `aria-controls` on toggle button.
+- `prefers-reduced-motion` respected — instant toggle instead of transitions.
+- 48px+ touch targets. 4 close triggers: X button, backdrop click, Escape key, nav link click.
+- Desktop nav completely unchanged.
+
+**Why:**
+- Launch blocker #1 from team review — zero navigation below `md` breakpoint.
+- Slide-right panel over full-screen takeover feels more refined for a design agency.
+- Manual focus trap keeps zero-dependency approach consistent with PortfolioGrid filter pattern.
+
+**Impact:**
+- Resolves team review issue #1 (critical).
+- Zoe: Focus trap, aria attributes, reduced-motion support ready for a11y audit.
+- Inara: Design system tokens used throughout. No custom colors.
+- Mal: No new dependencies, no framework islands.
+
+**Files modified:** `src/components/Header.astro`
 
 ---
 
