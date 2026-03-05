@@ -90,6 +90,86 @@ public/images/    — Static images
 
 ---
 
+### 2026-03-04: Team Review — Consolidated Findings
+
+**By:** Mal (Lead), Inara (Designer), Kaylee (Frontend Dev), Zoe (Tester)  
+**Date:** 2026-03-04  
+**Status:** Active — Pending fixes
+
+**Context:** All four agents independently reviewed the full codebase. Findings below are deduplicated and consolidated from all reviews.
+
+#### Launch Blockers (Critical)
+
+| # | Issue | Agents | Files |
+|---|-------|--------|-------|
+| 1 | **No mobile navigation.** Header nav and CTA use `hidden md:flex` — zero nav below 768px. Need hamburger toggle, drawer/slide-down, focus trap, `aria-expanded`, scroll lock. | Mal, Inara, Kaylee, Zoe | `Header.astro` |
+| 2 | **Contact form non-functional.** No `action`, no `method`, no JS handler — submit does nothing. | Mal, Kaylee, Zoe | `Contact.astro` |
+| 3 | **No `required` attributes on form fields.** No `aria-required`, no visual required indicators, no client-side validation, no error messages (`aria-describedby`, `aria-invalid`). Missing `autocomplete` attrs. | Mal, Kaylee, Zoe | `Contact.astro` |
+| 4 | **No `prefers-reduced-motion` support.** `scroll-behavior: smooth` unconditional. All hover transitions/transforms run regardless of user preference. Vestibular disorder concern. | Inara, Kaylee, Zoe | `global.css`, all components |
+| 5 | **No skip-to-content link.** Keyboard users must tab through full header on every page load. `<main>` also lacks `id`. | Inara, Kaylee, Zoe | `BaseLayout.astro`, `index.astro` |
+| 6 | **Portfolio card links are dead.** All 6 cards use `<a href="#">` — misleading for AT users, navigates to page top. | Zoe | `PortfolioGrid.astro` |
+
+#### Major Issues
+
+| # | Issue | Agents | Files |
+|---|-------|--------|-------|
+| 7 | **DESIGN-SYSTEM.md garbled.** Lines 1–199 are reversed/duplicated content; lines 200–329 are clean. Delete top half. | Mal | `DESIGN-SYSTEM.md` |
+| 8 | **Hardcoded RGB in portfolio overlay.** `rgb(18 15 13)` instead of CSS variable for neutral-950. Breaks single-source-of-truth. | Inara | `PortfolioGrid.astro` |
+| 9 | **Color contrast failures.** `neutral-500` on white = 3.7:1 (fails AA). `neutral-400` on white = 2.7:1 (fails AA). Affects portfolio category text, footer copyright, About stat labels. | Zoe | `PortfolioGrid.astro`, `Footer.astro`, `About.astro` |
+| 10 | **Portfolio card h3 uses `text-lg` not `text-xl`.** Inconsistent with Services card titles; diminishes portfolio hierarchy. | Inara | `PortfolioGrid.astro` |
+| 11 | **No `aria-live` region for portfolio filter.** Screen reader users get no announcement when filter results change. | Kaylee, Zoe | `PortfolioGrid.astro` |
+| 12 | **No `scroll-margin-top` on sections.** Anchor nav lands under fixed header. | Kaylee | All section components |
+| 13 | **`<nav>` missing `aria-label`.** Won't differentiate from future nav landmarks. | Zoe | `Header.astro` |
+| 14 | **Hero section missing `id`.** Cannot be targeted by skip/anchor links. | Zoe | `Hero.astro` |
+| 15 | **Render-blocking Google Fonts.** External CSS blocks first paint. 9 font weights loaded; Sora 300/400 unused. Recommend self-hosting or trimming to 5 weights. | Mal, Kaylee, Zoe | `BaseLayout.astro` |
+| 16 | **Fragile portfolio filter JS.** Hardcoded Tailwind class names in script; `display:none` with no transition. Recommend data-attribute pattern + CSS animation. | Mal, Kaylee | `PortfolioGrid.astro` |
+
+#### Minor Issues
+
+| # | Issue | Agents | Files |
+|---|-------|--------|-------|
+| 17 | Portfolio watermark letter missing `font-display` class | Inara | `PortfolioGrid.astro` |
+| 18 | Hero bottom padding `pb-20` should be `pb-24` for consistency | Inara | `Hero.astro` |
+| 19 | Hero eyebrow `mb-6` vs standard `mb-4` | Inara | `Hero.astro` |
+| 20 | Services card description missing explicit `text-base` | Inara | `Services.astro` |
+| 21 | No `:active` press states on any interactive element | Inara, Kaylee | All buttons/links |
+| 22 | No button disabled/loading states for contact form | Inara | `Contact.astro` |
+| 23 | Input focus ring pattern diverges from global `:focus-visible` | Inara | `Contact.astro`, `global.css` |
+| 24 | Hardcoded "4 years running" stat — should compute dynamically | Mal | `About.astro` |
+| 25 | Empty `src/content/` and `public/images/` directories | Mal | — |
+| 26 | Portfolio keyboard overlay only on `:hover`, needs `:focus-within` | Kaylee | `PortfolioGrid.astro` |
+| 27 | Placeholder text contrast `neutral-400` too low | Zoe | `Contact.astro` |
+| 28 | Hero decorative blob missing `aria-hidden` | Zoe | `Hero.astro` |
+| 29 | Sections missing `aria-labelledby` on headings | Zoe | All sections |
+| 30 | Service card Unicode icons not hidden from SR | Zoe | `Services.astro` |
+| 31 | Footer logo link indistinguishable from header logo for SR | Zoe | `Footer.astro` |
+
+#### Suggested Enhancements (Post-Fix)
+
+- Extract reusable SectionHeader, Button, Section wrapper components (Kaylee)
+- Scroll-triggered entrance animations via IntersectionObserver (Kaylee)
+- Hero content stagger animation on load (Kaylee)
+- Astro View Transitions API for page navigation polish (Kaylee)
+- Active nav indicator on scroll (Kaylee)
+- Document transition/animation guidelines in DESIGN-SYSTEM.md (Inara)
+- Establish dark mode strategy (document scope decision) (Inara)
+- Set up test infrastructure: Vitest + Playwright + axe-core + ESLint + Lighthouse CI (Zoe)
+
+#### Resolution Order
+
+1. Mobile navigation (Critical — #1)
+2. Contact form: action + required + validation + error handling (#2, #3)
+3. `prefers-reduced-motion` in global.css (#4)
+4. Skip-to-content link + `<main id>` (#5)
+5. Fix dead portfolio links (#6)
+6. Clean DESIGN-SYSTEM.md (#7)
+7. Color contrast fixes (#9)
+8. Remaining major issues (#8, #10–#16)
+9. Minor issues (#17–#31)
+10. Test infrastructure setup
+
+---
+
 ## Governance
 
 - All meaningful changes require team consensus
