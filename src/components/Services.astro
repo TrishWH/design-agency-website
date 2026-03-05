@@ -1,0 +1,51 @@
+---
+const services = [
+  {
+    title: 'Brand Strategy',
+    description: 'We define your brand\'s voice, positioning, and visual identity to resonate with your audience.',
+    icon: '◆',
+  },
+  {
+    title: 'UI/UX Design',
+    description: 'User-centered design that balances beauty with function. Interfaces people actually enjoy using.',
+    icon: '◇',
+  },
+  {
+    title: 'Web Development',
+    description: 'Fast, accessible, and built to last. Modern sites that perform as good as they look.',
+    icon: '△',
+  },
+  {
+    title: 'Creative Direction',
+    description: 'Campaign concepts, art direction, and visual storytelling that elevates your brand above the noise.',
+    icon: '○',
+  },
+];
+---
+
+<section id="services" class="py-24 md:py-32 px-6 bg-neutral-50">
+  <div class="max-w-7xl mx-auto">
+    <div class="max-w-2xl mb-16">
+      <p class="text-sm font-semibold uppercase tracking-widest text-brand-600 mb-4">
+        What We Do
+      </p>
+      <h2 class="text-4xl md:text-5xl font-display font-extrabold tracking-tight text-neutral-900 mb-6">
+        Services built for ambitious brands.
+      </h2>
+      <p class="text-lg text-neutral-600 leading-relaxed">
+        From concept to launch, we handle every layer of the creative process.
+      </p>
+    </div>
+    <div class="grid md:grid-cols-2 gap-8">
+      {services.map(({ title, description, icon }) => (
+        <div class="bg-white rounded-2xl p-8 border border-neutral-200 hover:border-brand-300 hover:shadow-lg transition-all duration-300">
+          <span class="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-brand-50 text-brand-600 text-xl mb-6">
+            {icon}
+          </span>
+          <h3 class="text-xl font-bold text-neutral-900 mb-3">{title}</h3>
+          <p class="text-neutral-600 leading-relaxed">{description}</p>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,262 @@
+---
+const navLinks = [
+  { label: 'Services', href: '#services' },
+  { label: 'Work', href: '#work' },
+  { label: 'About', href: '#about' },
+  { label: 'Contact', href: '#contact' },
+];
+---
+
+<header class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-md border-b border-neutral-100">
+  <nav class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+    <a href="/" class="text-xl font-display font-extrabold tracking-tight text-neutral-900">
+      Studio<span class="text-brand-600">.</span>
+    </a>
+
+    <!-- Desktop nav (unchanged) -->
+    <ul class="hidden md:flex items-center gap-8">
+      {navLinks.map(({ label, href }) => (
+        <li>
+          <a
+            href={href}
+            class="text-sm font-medium text-neutral-600 hover:text-neutral-900 transition-colors"
+          >
+            {label}
+          </a>
+        </li>
+      ))}
+    </ul>
+    <a
+      href="#contact"
+      class="hidden md:inline-flex items-center px-5 py-2.5 text-sm font-semibold text-white bg-neutral-900 rounded-full hover:bg-neutral-800 transition-colors"
+    >
+      Let's Talk
+    </a>
+
+    <!-- Mobile hamburger button -->
+    <button
+      id="mobile-menu-toggle"
+      type="button"
+      class="mobile-hamburger md:hidden relative flex items-center justify-center w-12 h-12 -mr-2 rounded-lg"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      aria-label="Open navigation menu"
+    >
+      <span class="sr-only">Menu</span>
+      <div class="hamburger-icon w-6 h-5 relative flex flex-col justify-between">
+        <span class="hamburger-line block h-0.5 w-6 bg-neutral-900 rounded-full transition-transform duration-300 origin-center"></span>
+        <span class="hamburger-line block h-0.5 w-6 bg-neutral-900 rounded-full transition-opacity duration-300"></span>
+        <span class="hamburger-line block h-0.5 w-6 bg-neutral-900 rounded-full transition-transform duration-300 origin-center"></span>
+      </div>
+    </button>
+  </nav>
+</header>
+
+<!-- Mobile menu overlay + panel -->
+<div
+  id="mobile-menu"
+  class="mobile-menu-container fixed inset-0 z-[60] pointer-events-none md:hidden"
+  aria-hidden="true"
+  role="dialog"
+  aria-label="Navigation menu"
+>
+  <!-- Backdrop overlay -->
+  <div
+    id="mobile-menu-backdrop"
+    class="mobile-menu-backdrop absolute inset-0 bg-neutral-950/60 opacity-0 transition-opacity duration-300"
+  ></div>
+
+  <!-- Slide-in panel -->
+  <div
+    id="mobile-menu-panel"
+    class="mobile-menu-panel absolute top-0 right-0 bottom-0 w-full max-w-sm bg-white shadow-2xl translate-x-full transition-transform duration-300 ease-out flex flex-col"
+  >
+    <!-- Panel header -->
+    <div class="flex items-center justify-between px-6 py-4 border-b border-neutral-100">
+      <a href="/" class="text-xl font-display font-extrabold tracking-tight text-neutral-900">
+        Studio<span class="text-brand-600">.</span>
+      </a>
+      <button
+        id="mobile-menu-close"
+        type="button"
+        class="flex items-center justify-center w-12 h-12 -mr-2 rounded-lg"
+        aria-label="Close navigation menu"
+      >
+        <svg class="w-6 h-6 text-neutral-600" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Nav links -->
+    <ul class="flex-1 flex flex-col px-6 pt-8 pb-6 gap-2">
+      {navLinks.map(({ label, href }) => (
+        <li>
+          <a
+            href={href}
+            class="mobile-nav-link flex items-center min-h-[3rem] px-4 py-3 text-lg font-medium text-neutral-700 hover:text-neutral-900 hover:bg-neutral-50 rounded-xl transition-colors duration-200"
+          >
+            {label}
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <!-- CTA button at bottom -->
+    <div class="px-6 pb-8">
+      <a
+        href="#contact"
+        class="mobile-nav-link flex items-center justify-center w-full min-h-[3rem] px-5 py-3 text-base font-semibold text-white bg-neutral-900 rounded-full hover:bg-neutral-800 transition-colors duration-200"
+      >
+        Let's Talk
+      </a>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Hamburger → X morphing */
+  .mobile-hamburger[aria-expanded='true'] .hamburger-line:nth-child(1) {
+    transform: translateY(10px) rotate(45deg);
+  }
+  .mobile-hamburger[aria-expanded='true'] .hamburger-line:nth-child(2) {
+    opacity: 0;
+  }
+  .mobile-hamburger[aria-expanded='true'] .hamburger-line:nth-child(3) {
+    transform: translateY(-10px) rotate(-45deg);
+  }
+
+  /* Open state: allow pointer events, slide panel in, fade backdrop */
+  .mobile-menu-container.is-open {
+    pointer-events: auto;
+  }
+  .mobile-menu-container.is-open .mobile-menu-backdrop {
+    opacity: 1;
+  }
+  .mobile-menu-container.is-open .mobile-menu-panel {
+    transform: translateX(0);
+  }
+
+  /* Focus-visible styling for mobile menu interactive elements */
+  .mobile-hamburger:focus-visible,
+  #mobile-menu-close:focus-visible,
+  .mobile-nav-link:focus-visible {
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 2px;
+  }
+
+  /* Reduced motion: instant transitions */
+  @media (prefers-reduced-motion: reduce) {
+    .hamburger-line {
+      transition-duration: 0.01ms !important;
+    }
+    .mobile-menu-backdrop {
+      transition-duration: 0.01ms !important;
+    }
+    .mobile-menu-panel {
+      transition-duration: 0.01ms !important;
+    }
+  }
+
+  /* Body scroll lock — applied via JS */
+  :global(body.mobile-menu-open) {
+    overflow: hidden;
+  }
+</style>
+
+<script>
+  const toggle = document.getElementById('mobile-menu-toggle') as HTMLButtonElement;
+  const closeBtn = document.getElementById('mobile-menu-close') as HTMLButtonElement;
+  const menu = document.getElementById('mobile-menu') as HTMLDivElement;
+  const backdrop = document.getElementById('mobile-menu-backdrop') as HTMLDivElement;
+  const panel = document.getElementById('mobile-menu-panel') as HTMLDivElement;
+  const navLinks = menu.querySelectorAll<HTMLAnchorElement>('.mobile-nav-link');
+
+  /** All focusable elements inside the panel for focus trapping */
+  function getFocusableElements(): HTMLElement[] {
+    return Array.from(
+      panel.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      )
+    );
+  }
+
+  function openMenu() {
+    menu.classList.add('is-open');
+    menu.setAttribute('aria-hidden', 'false');
+    toggle.setAttribute('aria-expanded', 'true');
+    toggle.setAttribute('aria-label', 'Close navigation menu');
+    document.body.classList.add('mobile-menu-open');
+
+    // Focus the close button after transition
+    requestAnimationFrame(() => {
+      closeBtn.focus();
+    });
+  }
+
+  function closeMenu() {
+    menu.classList.remove('is-open');
+    menu.setAttribute('aria-hidden', 'true');
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.setAttribute('aria-label', 'Open navigation menu');
+    document.body.classList.remove('mobile-menu-open');
+
+    // Return focus to the hamburger
+    toggle.focus();
+  }
+
+  // Toggle button
+  toggle.addEventListener('click', () => {
+    const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+    if (isOpen) {
+      closeMenu();
+    } else {
+      openMenu();
+    }
+  });
+
+  // Close button
+  closeBtn.addEventListener('click', closeMenu);
+
+  // Backdrop click
+  backdrop.addEventListener('click', closeMenu);
+
+  // Nav link click — close menu (smooth scroll handled by CSS `scroll-behavior: smooth`)
+  navLinks.forEach((link) => {
+    link.addEventListener('click', () => {
+      closeMenu();
+    });
+  });
+
+  // Escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      closeMenu();
+    }
+  });
+
+  // Focus trap — keep Tab cycling within the open panel
+  menu.addEventListener('keydown', (e) => {
+    if (e.key !== 'Tab') return;
+
+    const focusable = getFocusableElements();
+    if (focusable.length === 0) return;
+
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+
+    if (e.shiftKey) {
+      // Shift+Tab: if on first element, wrap to last
+      if (document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      }
+    } else {
+      // Tab: if on last element, wrap to first
+      if (document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
+</script>

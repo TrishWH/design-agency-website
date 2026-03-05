@@ -1,0 +1,237 @@
+---
+interface Project {
+  title: string;
+  category: string;
+  description: string;
+  year: string;
+  gradient: string;
+  size: 'wide' | 'standard';
+}
+
+const projects: Project[] = [
+  {
+    title: 'Meridian Rebrand',
+    category: 'Brand Identity',
+    description: 'Complete visual identity for a luxury hospitality group',
+    year: '2026',
+    gradient:
+      'linear-gradient(135deg, var(--color-brand-200), var(--color-brand-100), var(--color-neutral-50))',
+    size: 'wide',
+  },
+  {
+    title: 'Solaris App',
+    category: 'UI/UX Design',
+    description: 'Solar energy monitoring dashboard with real-time analytics',
+    year: '2025',
+    gradient:
+      'linear-gradient(135deg, var(--color-accent-200), var(--color-accent-100), var(--color-neutral-50))',
+    size: 'standard',
+  },
+  {
+    title: 'Northlight Studio',
+    category: 'Web Development',
+    description: 'Portfolio and booking platform for an architecture firm',
+    year: '2025',
+    gradient:
+      'linear-gradient(135deg, var(--color-neutral-300), var(--color-neutral-200), var(--color-neutral-100))',
+    size: 'standard',
+  },
+  {
+    title: 'Prism Campaign',
+    category: 'Creative Direction',
+    description: 'Multi-channel campaign for a sustainable fashion label',
+    year: '2026',
+    gradient:
+      'linear-gradient(135deg, var(--color-brand-300), var(--color-accent-100), var(--color-brand-50))',
+    size: 'wide',
+  },
+  {
+    title: 'Atlas Dashboard',
+    category: 'Product Design',
+    description: 'Enterprise data visualization and analytics platform',
+    year: '2025',
+    gradient:
+      'linear-gradient(135deg, var(--color-accent-300), var(--color-brand-100), var(--color-neutral-100))',
+    size: 'wide',
+  },
+  {
+    title: 'Waveform Records',
+    category: 'Brand Identity',
+    description: 'Brand world and digital presence for an independent label',
+    year: '2024',
+    gradient:
+      'linear-gradient(135deg, var(--color-neutral-300), var(--color-brand-100), var(--color-accent-100))',
+    size: 'standard',
+  },
+];
+
+const categories = [...new Set(projects.map((p) => p.category))];
+---
+
+<section id="work" class="py-24 md:py-32 px-6">
+  <div class="max-w-7xl mx-auto">
+    <!-- Section header -->
+    <div class="max-w-2xl mb-12">
+      <p class="text-sm font-semibold uppercase tracking-widest text-brand-600 mb-4">
+        Selected Work
+      </p>
+      <h2 class="text-4xl md:text-5xl font-display font-extrabold tracking-tight text-neutral-900 mb-6">
+        Projects we're proud of.
+      </h2>
+      <p class="text-lg text-neutral-600 leading-relaxed">
+        A curated selection of recent work across brand, digital, and product.
+      </p>
+    </div>
+
+    <!-- Category filters -->
+    <div class="flex flex-wrap gap-2 mb-10" role="group" aria-label="Filter projects by category">
+      <button
+        data-filter="all"
+        aria-pressed="true"
+        class="portfolio-filter px-4 py-2 text-sm font-semibold rounded-full transition-all duration-300 bg-neutral-900 text-white"
+      >
+        All
+      </button>
+      {categories.map((cat) => (
+        <button
+          data-filter={cat}
+          aria-pressed="false"
+          class="portfolio-filter px-4 py-2 text-sm font-semibold rounded-full transition-all duration-300 bg-neutral-100 text-neutral-600 hover:bg-neutral-200"
+        >
+          {cat}
+        </button>
+      ))}
+    </div>
+
+    <!-- Portfolio grid — zigzag: wide(2)+standard(1), standard(1)+wide(2), wide(2)+standard(1) -->
+    <div
+      data-portfolio-grid
+      class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 items-start"
+    >
+      {projects.map(({ title, category, description, year, gradient, size }) => (
+        <a
+          href="#"
+          data-category={category}
+          data-size={size}
+          class:list={[
+            'portfolio-card group block',
+            size === 'wide' && 'lg:col-span-2',
+          ]}
+          aria-label={`${title} — ${category}, ${year}`}
+        >
+          <div class="relative overflow-hidden rounded-2xl">
+            <!-- Gradient placeholder -->
+            <div
+              class="aspect-[4/3] flex items-center justify-center transition-transform duration-700 ease-out group-hover:scale-[1.04]"
+              style={`background: ${gradient}`}
+              role="img"
+              aria-label={`${title} project thumbnail`}
+            >
+              <span
+                class="text-7xl md:text-8xl font-extrabold text-neutral-900/[0.06] select-none transition-transform duration-700 ease-out group-hover:scale-110 group-hover:rotate-2"
+                aria-hidden="true"
+              >
+                {title.charAt(0)}
+              </span>
+            </div>
+
+            <!-- Hover overlay -->
+            <div
+              class="absolute inset-0 flex items-end opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"
+              style="background: linear-gradient(to top, rgb(18 15 13 / 0.8), rgb(18 15 13 / 0.25) 50%, transparent)"
+              aria-hidden="true"
+            >
+              <div class="p-5 md:p-6 translate-y-3 group-hover:translate-y-0 transition-transform duration-500 delay-75">
+                <p class="text-sm text-neutral-300 leading-relaxed">{description}</p>
+                <span class="inline-flex items-center gap-1.5 mt-3 text-sm font-semibold text-brand-400">
+                  View project
+                  <svg class="w-4 h-4 transition-transform duration-300 group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 12h16m0 0-6-6m6 6-6 6" />
+                  </svg>
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Project info -->
+          <div class="mt-4 flex items-start justify-between gap-4">
+            <div>
+              <h3 class="text-lg font-bold text-neutral-900 group-hover:text-brand-600 transition-colors duration-300">
+                {title}
+              </h3>
+              <p class="text-sm text-neutral-500 mt-0.5">{category}</p>
+            </div>
+            <span class="text-sm text-neutral-400 mt-1 shrink-0">{year}</span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .portfolio-filter:focus-visible {
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 2px;
+  }
+
+  .portfolio-card:focus-visible {
+    outline: none;
+  }
+
+  .portfolio-card:focus-visible > div:first-child {
+    outline: 2px solid var(--color-brand-500);
+    outline-offset: 2px;
+    border-radius: var(--radius-2xl, 1rem);
+  }
+</style>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('.portfolio-filter');
+  const cards = document.querySelectorAll<HTMLElement>('.portfolio-card');
+
+  buttons.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const filter = btn.getAttribute('data-filter') || 'all';
+
+      // Update active pill styling
+      buttons.forEach((b) => {
+        const isActive = b === btn;
+        b.setAttribute('aria-pressed', String(isActive));
+        if (isActive) {
+          b.classList.add('bg-neutral-900', 'text-white');
+          b.classList.remove(
+            'bg-neutral-100',
+            'text-neutral-600',
+            'hover:bg-neutral-200',
+          );
+        } else {
+          b.classList.remove('bg-neutral-900', 'text-white');
+          b.classList.add(
+            'bg-neutral-100',
+            'text-neutral-600',
+            'hover:bg-neutral-200',
+          );
+        }
+      });
+
+      // Show/hide cards and toggle zigzag layout
+      cards.forEach((card) => {
+        const category = card.getAttribute('data-category');
+        const isWide = card.getAttribute('data-size') === 'wide';
+        const matches = filter === 'all' || category === filter;
+
+        card.style.display = matches ? '' : 'none';
+
+        // Restore zigzag col-span on "All", uniform grid when filtered
+        if (isWide) {
+          if (filter === 'all') {
+            card.classList.add('lg:col-span-2');
+          } else {
+            card.classList.remove('lg:col-span-2');
+          }
+        }
+      });
+    });
+  });
+</script>
